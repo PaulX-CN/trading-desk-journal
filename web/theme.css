@@ -1,0 +1,52 @@
+/* Shared light palette for every active app page. */
+:root{color-scheme:light;--bg:#f7f9fa;--panel:#fff;--raised:#f0f4f5;--line:#dfe6e9;--text:#202a34;--muted:#627587;--accent:#007f70;--green:#437653;--red:#aa5d43;background:var(--bg);color:var(--text)}
+body{background:var(--bg);color:var(--text)}
+::selection{background:#cce7df;color:#173e35}
+input,textarea,select{background:#fff;color:var(--text);border-color:var(--line);accent-color:var(--accent)}
+input::placeholder,textarea::placeholder{color:#85939e;opacity:1}
+input:focus,textarea:focus,select:focus{outline:2px solid #007f7040;outline-offset:1px;border-color:#6ba99a}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.app-nav{background:#fff;border-bottom:1px solid #e7edef;box-shadow:0 2px 12px #24354304}
+.app-nav .brand{color:var(--text)}.app-nav .links a{color:var(--muted)}.app-nav .links a:hover{background:#f0f5f3;color:var(--accent)}.app-nav .links a[aria-current=page]{background:#e5f1ec;color:var(--accent)}
+button.primary,.primary,.button,#showNew,#create,#saveTrade{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover,.primary:hover,.button:hover,#showNew:hover,#create:hover,#saveTrade:hover{background:#00695d;border-color:#00695d;color:#fff}
+fieldset input:checked+span{color:#fff;background:var(--accent);border-color:var(--accent)}
+fieldset input:focus-visible+span{outline-color:var(--accent)}
+.card,.panel,.metric,.calendar-panel,.new-form,.record,.trade-card{background:#fff;border-color:#e8edef;box-shadow:0 5px 24px #253a4504}
+.calendar-panel,.metric,.panel{border-radius:16px}
+.secondary,.quiet{background:#eef3f4;color:#526677}.secondary:hover,.quiet:hover{background:#e3ecee}
+a{color:var(--accent)}
+dialog{background:#fff;color:var(--text);border-color:#dfe6e9;box-shadow:0 24px 90px #23333e26}
+dialog::backdrop{background:#26333d55;backdrop-filter:blur(4px)}
+.day-cell{background:#f4f6f2;color:#52664e}.day-cell.gain{background:#edf4e5;color:#4e7045}.day-cell.loss{background:#f8ece4;color:#a45b3c}.day-cell.flat{background:#edf2ef;color:#536b60}
+.day-number,.day-grades{color:#6d7f69}.day-cell.loss .day-number,.day-cell.loss .day-grades{color:#a4725a}
+.day-cell:not(.gain):not(.loss):not(.flat) .day-result{color:#8a9684}
+.day-cell:hover{border-color:#b5c9bc}.day-cell[aria-pressed=true]{border-color:#007f70;box-shadow:inset 0 0 0 1px #007f70}.day-cell.is-today .day-number{color:#007f70}
+.day-grades{font-weight:400}.day-result{font-weight:550}
+.badge.yes,.pos,.ok{color:#437653}.badge.loss,.neg,.error{color:#aa5d43}
+.badge.yes{background:#edf4e5;border-color:#d8e4ca}.badge.loss{background:#f8ece4;border-color:#ecd8cc}
+.grade-badge{background:#e8f2ed;color:#007f70;border-color:#c9dfd5}
+#tradeResult{background:#eef2f3;color:#627587}#tradeResult[data-outcome=yes]{color:#437653;background:#edf4e5}#tradeResult[data-outcome=no]{color:#aa5d43;background:#f8ece4}
+.line{stroke:#007f70}.gridline{stroke:#e9eef0}.axis{fill:#627587}
+.photo-count{background:#26333dcc;color:#fff;border-color:#ffffff30}
+/* User screenshots keep their original pixels; the enlarged viewer stays neutral. */
+#lightbox{background:#182127;color:#fff}#lightbox button{color:#fff;background:#26333d}
+/* Journal cards: keep reading text dark and reserve muted color for metadata. */
+.trade-card{border-color:#c8d3d9;box-shadow:0 3px 12px #2034400a;color:#202a34}
+.trade-card:hover{background:#fff;border-color:#007f70;box-shadow:0 5px 18px #20344016}
+.trade-card .card-body{background:#fff;border-top:1px solid #dce3e7}
+.trade-card .card-meta{color:#253540;font-weight:650}
+.trade-card .snippet{color:#263540;font-size:14px;line-height:1.75}
+.trade-card .card-mindset{color:#465864;font-size:13px;line-height:1.65}
+.trade-card .profit-line,#detailProfit{color:#185e50;font-size:14px;font-weight:550}
+.trade-card .badge,#detailBadges .badge{font-weight:600;color:#3d505d;border-color:#c6d2d9;background:#eef2f5}
+.trade-card .badge.yes,#detailBadges .badge.yes{color:#28573b;background:#e7f0e1;border-color:#bdd0b5}
+.trade-card .badge.loss,#detailBadges .badge.loss{color:#8d3f2c;background:#f8e7df;border-color:#dfb7a6}
+.trade-card .badge.no,#detailBadges .badge.no{color:#76521b;background:#f7efdc;border-color:#d9c499}
+.trade-card .grade-badge{color:#fff;background:#006d60;border-color:#006d60;font-size:13px;font-weight:750}
+#detailNotes,.detail-images figcaption{color:#263540}
+#detailMindset{background:#f0f4f3;color:#354c45}
+.list-order{color:#465864}.list-order [role=group]{background:#eef2f3;border-color:#ccd6dc}
+.list-order button{background:#fff;color:#3d505d;border:1px solid #d4dde2;font-weight:600}
+.list-order button:hover{background:#e5efeb;color:#185e50;border-color:#b5cfc5}
+.list-order button[aria-pressed=true],.list-order button[aria-pressed=true]:hover{background:#006d60;border-color:#006d60;color:#fff;box-shadow:0 1px 3px #153e3020}

@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync(__dirname+'/trading-desk.js','utf8');
+const fields={},note={id:'first',status:'execution',tradeId:'first',grade:'A',entry_confidence:'一般',entry_emotions:['平静'],version:3,images:[{name:'a.png',caption:'回踩'}],ticket:{stop:95}};
+let resets=0,price=95;
+const ctx={structuredClone,demoNotes:new Map([[note.id,note]]),journalId:note.id,$:id=>fields[id]??={},saveFlight:null,
+ resetTicket(){resets++;price=null},loadTicket(p){price=p.ticket?.stop??null},journalImages(){},lastSaved:''};
+vm.createContext(ctx);
+vm.runInContext(src.slice(src.indexOf('function meaningful'),src.indexOf('function resetMarketChart')),ctx);
+ctx.lastSaved=ctx.fingerprint(ctx.payload());
+const next={...structuredClone(note),status:'plan',id:'second',setupSource:'first',linkedCount:0,tradeId:null,version:1,ticket:undefined};
+note.images[0].caption='回踩确认';
+ctx.acceptPlan(next);
+assert.equal(price,null);
+assert.equal(ctx.journalId,'second');
+assert.equal(ctx.payload().images[0].caption,'回踩确认');
+assert.notEqual(ctx.fingerprint(ctx.payload()),ctx.lastSaved);
+assert.equal(ctx.payload().grade,'A');
+assert.equal(ctx.payload().entry_confidence,'一般');
+ctx.acceptPlan({id:'fresh',status:'plan',version:0,images:[]});
+assert.equal(ctx.payload().images.length,0);
+assert.equal(ctx.payload().grade,'');
+assert.equal(resets,2);
